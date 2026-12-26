@@ -89,11 +89,7 @@ function RepairChoice({ repairs }: { repairs: BookingFormProps['repairs'] }) {
         Repairs <span className="font-normal text-ink-soft">(optional)</span>
       </legend>
       {repairs.map((repair) => {
-        // To show each repair's price too, replace the line under this comment with this line:
-        //   const label = repair.name + ', ' + formatPrice(repair.price)
-        // and add this line at the top of the file, under the other import lines:
-        //   import { formatPrice } from '@/lib/format'
-        // It reads each repair's own price, from the same record as the price list: nothing is copied.
+        // Use the same price as the list above so users can compare repairs here.
         const label = repair.name + ', ' + formatPrice(repair.price)
         return (
           <label key={repair.id} className="flex min-h-11 items-center gap-3">
@@ -187,7 +183,7 @@ export function BookingForm(props: BookingFormProps) {
           {errors.note && <FieldError id="note-error">{errors.note}</FieldError>}
         </div>
 
-        {/* W6: <RepairChoice repairs={props.repairs} /> */}
+        <RepairChoice repairs={props.repairs} />
 
         {/* The trap field: name="extra" is TRAP_FIELD in src/tasks/book-slot/guards.ts (keep the two the
             same). People never see it, a screen reader skips it (aria-hidden) and Tab never reaches it
